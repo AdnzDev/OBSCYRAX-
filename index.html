@@ -39,7 +39,7 @@
         /* --- HERO SECTION COM VÍDEO --- */
         .hero {
             position: relative;
-            height: 80vh; /* Altura do vídeo */
+            height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -49,7 +49,6 @@
             border-bottom: 4px solid var(--blood-red);
         }
 
-        /* Configuração do Vídeo de Fundo */
         .hero-video {
             position: absolute;
             top: 50%;
@@ -63,7 +62,6 @@
             object-fit: cover;
         }
 
-        /* Película escura sobre o vídeo para o texto aparecer bem */
         .hero-overlay {
             position: absolute;
             top: 0;
@@ -128,7 +126,7 @@
 
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 25px;
             margin-bottom: 50px;
         }
@@ -158,11 +156,26 @@
         .card h3 {
             font-size: 1.4rem;
             margin-bottom: 10px;
+            color: #fff;
         }
 
         .card p {
             color: var(--text-muted);
             font-size: 0.95rem;
+        }
+
+        /* Destaque para o card de Golds */
+        .card.gold-card {
+            border-top: 3px solid #ffd700;
+        }
+        
+        .card.gold-card i {
+            color: #ffd700;
+        }
+
+        .card.gold-card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
         }
 
         /* --- BOTÕES FLUTUANTES --- */
@@ -191,7 +204,6 @@
             position: relative;
         }
 
-        /* Tooltip do botão */
         .float-btn::before {
             content: attr(data-tooltip);
             position: absolute;
@@ -260,7 +272,7 @@
             .hero { height: 60vh; }
             .floating-buttons { bottom: 20px; right: 20px; }
             .float-btn { width: 50px; height: 50px; font-size: 24px; }
-            .float-btn::before { display: none; } /* Esconde tooltip no celular */
+            .float-btn::before { display: none; }
         }
     </style>
 </head>
@@ -291,6 +303,11 @@
                 <i class="fa-solid fa-trophy"></i>
                 <h3>Ranked Grind</h3>
                 <p>Esquadrões fechados focados em subir de patente rapidamente e dominar o top global.</p>
+            </div>
+            <div class="card gold-card">
+                <i class="fa-solid fa-coins"></i>
+                <h3>Valendo Golds</h3>
+                <p>Salas personalizadas e eventos internos valendo Golds para os membros de destaque.</p>
             </div>
             <div class="card">
                 <i class="fa-solid fa-crosshairs"></i>
@@ -329,7 +346,7 @@
     </section>
 
     <div class="floating-buttons">
-        <a href="https://vt.tiktok.com/ZSuWDMVjH/" target="_blank" class="float-btn btn-tiktok" data-tooltip="TikTok do Líder">
+        <a href="https://tiktok.com/@tokyo.xyy" target="_blank" class="float-btn btn-tiktok" data-tooltip="TikTok do Líder">
             <i class="fa-brands fa-tiktok"></i>
         </a>
         <a href="https://chat.whatsapp.com/FYbqc1DboxJ2Fw4iTSQzpT?mode=gi_t" target="_blank" class="float-btn btn-whatsapp" data-tooltip="Fazer Teste (WhatsApp)">
