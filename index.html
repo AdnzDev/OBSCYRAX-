@@ -11,7 +11,7 @@
         /* Variáveis de Cores */
         :root {
             --bg-dark: #050505;
-            --bg-card: rgba(20, 20, 20, 0.85);
+            --bg-card: rgba(20, 20, 20, 0.85); /* Leve transparência para as partículas aparecerem */
             --blood-red: #e60000;
             --text-main: #f0f0f0;
             --text-muted: #a0a0a0;
@@ -36,6 +36,17 @@
             letter-spacing: 1.5px;
         }
 
+        /* --- BACKGROUND DE PARTICULAS --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0; /* Fica no fundo */
+            pointer-events: none; /* Para não atrapalhar o clique nos botões */
+        }
+
         /* --- HERO SECTION COM VÍDEO --- */
         .hero {
             position: relative;
@@ -47,6 +58,7 @@
             text-align: center;
             overflow: hidden;
             border-bottom: 4px solid var(--blood-red);
+            z-index: 1; /* Fica acima das partículas */
         }
 
         .hero-video {
@@ -106,6 +118,8 @@
 
         /* --- SEÇÃO DE INFORMAÇÕES --- */
         .info-section {
+            position: relative;
+            z-index: 1; /* Fica acima das partículas */
             padding: 60px 20px;
             max-width: 1100px;
             margin: 0 auto;
@@ -139,6 +153,8 @@
             padding: 30px 20px;
             text-align: center;
             transition: all 0.3s ease;
+            backdrop-filter: blur(5px); /* Efeito de vidro borrado no fundo do card */
+            -webkit-backdrop-filter: blur(5px);
         }
 
         .card:hover {
@@ -232,9 +248,9 @@
             text-shadow: 2px 2px 0px #fe2c55;
         }
 
-        .btn-whatsapp {
-            background-color: #25d366;
-            border: 2px solid #1ebe57;
+        .btn-discord {
+            background-color: #5865F2; 
+            border: 2px solid #4752C4;
         }
 
         .float-btn:hover {
@@ -244,7 +260,9 @@
 
         /* --- RODAPÉ --- */
         footer {
-            background-color: #000;
+            position: relative;
+            z-index: 1; /* Acima das partículas */
+            background-color: rgba(0, 0, 0, 0.9);
             text-align: center;
             padding: 25px 20px;
             border-top: 1px solid #222;
@@ -277,6 +295,8 @@
     </style>
 </head>
 <body>
+
+    <div id="particles-js"></div>
 
     <section class="hero">
         <video autoplay loop muted playsinline class="hero-video">
@@ -349,8 +369,8 @@
         <a href="https://tiktok.com/@tokyo.xyy" target="_blank" class="float-btn btn-tiktok" data-tooltip="TikTok do Líder">
             <i class="fa-brands fa-tiktok"></i>
         </a>
-        <a href="https://chat.whatsapp.com/FYbqc1DboxJ2Fw4iTSQzpT?mode=gi_t" target="_blank" class="float-btn btn-whatsapp" data-tooltip="Fazer Teste (WhatsApp)">
-            <i class="fa-brands fa-whatsapp"></i>
+        <a href="https://discord.gg/vNt7AMPZe" target="_blank" class="float-btn btn-discord" data-tooltip="Entrar no Discord">
+            <i class="fa-brands fa-discord"></i>
         </a>
     </div>
 
@@ -359,5 +379,55 @@
         <p>&copy; 2026 Clã Obscyrax. Todos os direitos reservados.</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 60, /* Quantidade de partículas */
+                    "density": { "enable": true, "value_area": 800 }
+                },
+                "color": {
+                    "value": ["#e60000", "#ffffff"] /* Cores: Vermelho e Branco */
+                },
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": true
+                },
+                "size": {
+                    "value": 3,
+                    "random": true
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#e60000", /* Cor das linhas conectando as partículas */
+                    "opacity": 0.3,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1.2, /* Velocidade LENTA */
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": false }, /* Desativado para não atrapalhar o clique na página */
+                    "onclick": { "enable": false },
+                    "resize": true
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
 </body>
 </html>
